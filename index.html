@@ -172,9 +172,6 @@
     }
 
     function irAPantallaFinal(notaTexto, textoHTML, conConfeti = false) {
-        localStorage.setItem('voto_alpha_nota', notaTexto);
-        localStorage.setItem('voto_alpha_html', textoHTML);
-
         pantallaVotacion.style.display = 'none';
         notaFinal.textContent = notaTexto;
         cajaResultado.innerHTML = textoHTML;
@@ -183,12 +180,6 @@
         if (conConfeti) {
             lanzarConfetiNativo();
         }
-    }
-
-    const votoGuardadoNota = localStorage.getItem('voto_alpha_nota');
-    const votoGuardadoHTML = localStorage.getItem('voto_alpha_html');
-    if (votoGuardadoNota && votoGuardadoHTML) {
-        irAPantallaFinal(votoGuardadoNota, votoGuardadoHTML, false);
     }
 
     for (let i = 1; i <= 10; i++) {

@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Auditoría de Macho Alpha</title>
-    <script src="https://jsdelivr.net"></script>
     <style>
         body {
             font-family: 'Segoe UI', system-ui, sans-serif;
@@ -24,12 +23,13 @@
         .tarjeta {
             background-color: #1a1a1a;
             border: 1px solid #333;
-            padding: 25px 20px;
+            padding: 30px 20px;
             border-radius: 16px;
             max-width: 420px;
             width: 100%;
             box-shadow: 0 10px 30px rgba(217, 4, 41, 0.2);
             position: relative;
+            z-index: 2;
         }
         .etiqueta {
             background-color: #d90429;
@@ -45,14 +45,13 @@
         }
         h1 {
             font-size: 1.35rem;
-            margin: 10px 0 20px 0;
+            margin: 10px 0 25px 0;
             line-height: 1.3;
         }
         .botones {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 10px;
-            margin-bottom: 20px;
         }
         button {
             background-color: #262626;
@@ -66,15 +65,32 @@
             transition: all 0.2s ease;
             touch-action: manipulation;
         }
-        #resultado {
-            font-size: 1.05rem;
+        #pantalla-final {
+            display: none;
+            animation: aparecer 0.4s ease;
+        }
+        .nota-grande {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #d90429;
+            margin: 10px 0;
+        }
+        .texto-veredicto {
+            font-size: 1.1rem;
             line-height: 1.5;
-            padding: 16px;
+            padding: 18px;
             background-color: #242424;
             border-left: 4px solid #d90429;
             border-radius: 8px;
-            display: none;
             text-align: left;
+            margin-top: 15px;
+        }
+        .aviso-bloqueo {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         .sello-pena {
             margin-top: 12px;
@@ -89,6 +105,22 @@
             transform: rotate(-1.5deg);
             background-color: rgba(217, 4, 41, 0.1);
         }
+        .particula-confeti {
+            position: fixed;
+            top: -10px;
+            width: 10px;
+            height: 10px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: caer linear forwards;
+        }
+        @keyframes caer {
+            to { transform: translateY(105vh) rotate(720deg); }
+        }
+        @keyframes aparecer {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
         @keyframes temblor {
             0%, 100% { transform: translateX(0); }
             25% { transform: translateX(-8px) rotate(-1deg); }
@@ -102,30 +134,67 @@
 <body>
 
 <div class="tarjeta" id="tarjeta">
-    <span class="etiqueta">Testosterona en peligro</span>
-    <h1>Evalúa objetivamente a este ejemplar de Macho Alpha:</h1>
-    
-    <div class="botones" id="contenedor-botones"></div>
-    <div id="resultado"></div>
-</div>
+    <div id="pantalla-votacion">
+        <span class="etiqueta">Testosterona en peligro</span>
+        <h1>Evalúa objetivamente a este ejemplar de Macho Alpha:</h1>
+        <div class="botones" id="contenedor-botones"></div>
+    </div>
 
+    <div id="pantalla-final">
+        <span class="etiqueta">Veredicto registrado</span>
+        <div class="nota-grande" id="nota-final"></div>
+        <div class="texto-veredicto" id="resultado"></div>
+        <div class="aviso-bloqueo">🔒 Voto definitivo. No se admiten devoluciones.</div>
+    </div>
+</div>
 <script>
-    const contenedor = document.getElementById('contenedor-botones');
+    const pantallaVotacion = document.getElementById('pantalla-votacion');
+    const pantallaFinal = document.getElementById('pantalla-final');
+    const notaFinal = document.getElementById('nota-final');
     const cajaResultado = document.getElementById('resultado');
+    const contenedor = document.getElementById('contenedor-botones');
     const tarjeta = document.getElementById('tarjeta');
 
     let clicksBoton5 = 0;
 
-    function mostrarResultado(textoHTML) {
+    function lanzarConfetiNativo() {
+        const colores = ['#d90429', '#ffd700', '#00d26a', '#ffffff', '#ff4d6d'];
+        for (let i = 0; i < 80; i++) {
+            const p = document.createElement('div');
+            p.className = 'particula-confeti';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+            p.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+            p.style.opacity = Math.random() + 0.5;
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 3500);
+        }
+    }
+
+    function irAPantallaFinal(notaTexto, textoHTML, conConfeti = false) {
+        localStorage.setItem('voto_alpha_nota', notaTexto);
+        localStorage.setItem('voto_alpha_html', textoHTML);
+
+        pantallaVotacion.style.display = 'none';
+        notaFinal.textContent = notaTexto;
         cajaResultado.innerHTML = textoHTML;
-        cajaResultado.style.display = 'block';
+        pantallaFinal.style.display = 'block';
+
+        if (conConfeti) {
+            lanzarConfetiNativo();
+        }
+    }
+
+    const votoGuardadoNota = localStorage.getItem('voto_alpha_nota');
+    const votoGuardadoHTML = localStorage.getItem('voto_alpha_html');
+    if (votoGuardadoNota && votoGuardadoHTML) {
+        irAPantallaFinal(votoGuardadoNota, votoGuardadoHTML, false);
     }
 
     for (let i = 1; i <= 10; i++) {
         const boton = document.createElement('button');
         boton.textContent = i;
 
-        // 1: Huye por la pantalla
         if (i === 1) {
             const escapar = (e) => {
                 e.preventDefault();
@@ -137,45 +206,44 @@
             boton.addEventListener('mouseover', escapar);
             boton.addEventListener('click', escapar);
         }
-
-        // 2: Se transforma en un 9
         else if (i === 2) {
             boton.onclick = () => {
                 boton.textContent = "9";
                 boton.style.backgroundColor = "#00d26a";
                 boton.style.color = "#000";
                 if (navigator.vibrate) navigator.vibrate(200);
-                mostrarResultado(
-                    "<strong>Error de dedo detectado (2 ➔ 9):</strong> El sistema sabe que querías darle un 9 pero te tembló el pulso ante tanta masculinidad."
-                );
+                setTimeout(() => {
+                    irAPantallaFinal(
+                        "9 / 10",
+                        "<strong>Error de dedo detectado (2 ➔ 9):</strong> El sistema sabe que querías darle un 9 pero te tembló el pulso ante tanta masculinidad."
+                    );
+                }, 700);
             };
         }
-
-        // 3: Pide confirmación dramática
         else if (i === 3) {
             boton.onclick = () => {
                 const seguro = confirm("⚠️ ALERTA DE EGO: Este ejemplar tiene la autoestima de cristal y podría ponerse a llorar aquí mismo. ¿Seguro que quieres darle un 3?");
                 if (seguro) {
-                    mostrarResultado(
-                        "<strong>3/10 (Crueldad confirmada):</strong> Has elegido la violencia. No le mires a los ojos durante los próximos 5 minutos."
+                    irAPantallaFinal(
+                        "3 / 10",
+                        "<strong>Crueldad confirmada:</strong> Has elegido la violencia. No le mires a los ojos durante los próximos 5 minutos."
                     );
                 }
             };
         }
-
-        // 4: Pone la pantalla de luto y gira el botón
         else if (i === 4) {
             boton.onclick = () => {
                 document.body.classList.add('luto');
                 boton.style.transform = "rotate(180deg)";
-                setTimeout(() => document.body.classList.remove('luto'), 3500);
-                mostrarResultado(
-                    "<strong>4/10 (Día de luto):</strong> Acabas de apagarle las ganas de vivir. Lo único que le salva hoy es el pedazo de camiseta que lleva."
-                );
+                setTimeout(() => {
+                    document.body.classList.remove('luto');
+                    irAPantallaFinal(
+                        "4 / 10",
+                        "<strong>Día de luto:</strong> Acabas de apagarle las ganas de vivir. Lo único que le salva hoy es el pedazo de camiseta que lleva."
+                    );
+                }, 900);
             };
         }
-
-        // 5: Hay que pulsarlo 3 veces para despertarlo
         else if (i === 5) {
             boton.onclick = () => {
                 clicksBoton5++;
@@ -185,70 +253,64 @@
                 } else if (clicksBoton5 === 2) {
                     boton.textContent = "🥱";
                 } else {
-                    boton.textContent = "5";
-                    clicksBoton5 = 0;
-                    mostrarResultado(
-                        "<strong>5/10 (Por los pelos):</strong> Tienes la misma exigencia que su madre. No sabe abrir un bote de pepinillos sin ponerse rojo, pero aprueba."
+                    irAPantallaFinal(
+                        "5 / 10",
+                        "<strong>Por los pelos:</strong> Tienes la misma exigencia que su madre. No sabe abrir un bote de pepinillos sin ponerse rojo, pero aprueba."
                     );
                 }
             };
         }
-
-        // 6: Estampa un sello oficial de aprobado por lástima
         else if (i === 6) {
             boton.onclick = () => {
-                mostrarResultado(
-                    `<strong>6/10 (Aprobado por pena):</strong> Se nota que llevas un par de copas encima y te ha dado ternura.<div class="sello-pena">🏅 Certificado: Aprobado por pura lástima</div>`
+                irAPantallaFinal(
+                    "6 / 10",
+                    "<strong>Aprobado por pena:</strong> Se nota que llevas un par de copas encima y te ha dado ternura.<div class='sello-pena'>🏅 Certificado: Aprobado por pura lástima</div>"
                 );
             };
         }
-
-        // 7: Hace temblar toda la tarjeta
         else if (i === 7) {
             boton.onclick = () => {
-                tarjeta.classList.remove('temblando');
-                void tarjeta.offsetWidth;
                 tarjeta.classList.add('temblando');
                 if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
-                mostrarResultado(
-                    "<strong>7/10 (Terremoto de ego):</strong> Cuidado, si le das más cuerda te va a empezar a hablar de criptomonedas o de cómo sobreviviría en la selva."
-                );
+                setTimeout(() => {
+                    irAPantallaFinal(
+                        "7 / 10",
+                        "<strong>Terremoto de ego:</strong> Cuidado, si le das más cuerda te va a empezar a hablar de criptomonedas o de cómo sobreviviría en la selva."
+                    );
+                }, 600);
             };
         }
-
-        // 8: El botón se hace gigante
         else if (i === 8) {
             boton.onclick = () => {
                 boton.style.gridColumn = "span 5";
                 boton.textContent = "8 — ¡BUEN CRITERIO!";
                 boton.style.backgroundColor = "#d90429";
-                mostrarResultado(
-                    "<strong>8/10 (Sobresaliente):</strong> Acabas de inflarle el pecho para los próximos tres años. Prepárate para que meta tripa cada vez que pases cerca."
-                );
+                setTimeout(() => {
+                    irAPantallaFinal(
+                        "8 / 10",
+                        "<strong>Sobresaliente:</strong> Acabas de inflarle el pecho para los próximos tres años. Prepárate para que meta tripa cada vez que pases cerca."
+                    );
+                }, 700);
             };
         }
-
-        // 9: Flash dorado en la pantalla
         else if (i === 9) {
             boton.onclick = () => {
                 document.body.classList.add('flash');
-                setTimeout(() => document.body.classList.remove('flash'), 300);
-                mostrarResultado(
-                    "<strong>9/10 (Casi Dios):</strong> Claramente necesitas graduarte la vista o te está apuntando con algo. Le falta un hervor, pero tiene buen corazón."
-                );
+                setTimeout(() => {
+                    document.body.classList.remove('flash');
+                    irAPantallaFinal(
+                        "9 / 10",
+                        "<strong>Casi Dios:</strong> Claramente necesitas graduarte la vista o te está apuntando con algo. Le falta un hervor, pero tiene buen corazón."
+                    );
+                }, 350);
             };
         }
-
-        // 10: Lluvia de confeti
         else if (i === 10) {
             boton.onclick = () => {
-                confetti({
-                    particleCount: 100,
-                    spread: 70,
-                    origin: { y: 0.6 }
-                });
-                mostrarResultado(
-                    "<strong>10/10 (Macho Lomo Plateado):</strong> ¡Enhorabuena! Ahora mismo está intentando contener las lágrimas de emoción. Invítale a una copa antes de que se desmaye."
+                irAPantallaFinal(
+                    "10 / 10",
+                    "<strong>Macho Lomo Plateado:</strong> ¡Enhorabuena! Ahora mismo está intentando contener las lágrimas de emoción. Invítale a una copa antes de que se desmaye.",
+                    true
                 );
             };
         }
@@ -256,6 +318,5 @@
         contenedor.appendChild(boton);
     }
 </script>
-
 </body>
 </html>

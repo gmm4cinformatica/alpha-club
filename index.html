@@ -156,6 +156,17 @@
     const tarjeta = document.getElementById('tarjeta');
 
     let clicksBoton5 = 0;
+    let contadorBoton1 = 1;
+    const todosLosBotones = [];
+
+    // Creamos el aviso superior dinámico para el botón 1
+    const avisoPersecucion = document.createElement('div');
+    avisoPersecucion.style.color = '#ff4d6d';
+    avisoPersecucion.style.fontWeight = 'bold';
+    avisoPersecucion.style.fontSize = '0.95rem';
+    avisoPersecucion.style.marginBottom = '15px';
+    avisoPersecucion.style.display = 'none';
+    pantallaVotacion.insertBefore(avisoPersecucion, contenedor);
 
     function lanzarConfetiNativo() {
         const colores = ['#d90429', '#ffd700', '#00d26a', '#ffffff', '#ff4d6d'];
@@ -185,17 +196,46 @@
     for (let i = 1; i <= 10; i++) {
         const boton = document.createElement('button');
         boton.textContent = i;
+        todosLosBotones.push(boton);
 
+        // 1: Bloquea los demás, muestra la frase arriba, sube +1 y huye hasta llegar a 11
         if (i === 1) {
-            const escapar = (e) => {
+            const perseguir = (e) => {
                 e.preventDefault();
-                const x = (Math.random() - 0.5) * 180;
-                const y = (Math.random() - 0.5) * 180;
-                boton.style.transform = `translate(${x}px, ${y}px)`;
+
+                if (contadorBoton1 === 1) {
+                    todosLosBotones.forEach((btn, idx) => {
+                        if (idx !== 0) {
+                            btn.disabled = true;
+                            btn.style.opacity = '0.25';
+                            btn.style.cursor = 'not-allowed';
+                        }
+                    });
+                }
+
+                contadorBoton1++;
+                boton.textContent = contadorBoton1;
+                boton.style.backgroundColor = '#d90429';
+                boton.style.borderColor = '#ff4d6d';
+
+                if (contadorBoton1 >= 11) {
+                    irAPantallaFinal(
+                        "11 / 10",
+                        "<strong>Por fin has aprendido la lección, hoy follamos.</strong>",
+                        true
+                    );
+                } else {
+                    avisoPersecucion.textContent = "¡Sigue intentándolo, sabes que soy mejor que eso!";
+                    avisoPersecucion.style.display = 'block';
+                    
+                    const x = (Math.random() - 0.5) * 180;
+                    const y = (Math.random() - 0.5) * 180;
+                    boton.style.transform = `translate(${x}px, ${y}px)`;
+                }
             };
-            boton.addEventListener('touchstart', escapar);
-            boton.addEventListener('mouseover', escapar);
-            boton.addEventListener('click', escapar);
+
+            boton.addEventListener('touchstart', perseguir);
+            boton.addEventListener('click', perseguir);
         }
         else if (i === 2) {
             boton.onclick = () => {

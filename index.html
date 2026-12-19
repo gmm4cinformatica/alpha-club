@@ -373,6 +373,105 @@
         });
     }
 
+    function iniciarTestConocernos(puntosIniciales = 70) {
+        pantallaVotacion.style.display = 'none';
+        actualizarPuntuacionGlobal(puntosIniciales);
+
+        const preguntas = [
+            {
+                titulo: "1. ¿Cuál es mi profesión?",
+                opciones: [
+                    { texto: "1 - Profesor", delta: -5, msg: "¿Crees que un Alpha se dedicaría a eso?" },
+                    { texto: "2 - Ingeniero", delta: 5, msg: "¡Correcto! Mente privilegiada y cálculo puro." },
+                    { texto: "3 - Funcionario", delta: -10, msg: "Encima de que viven con mi dinero y me comparas con uno de ellos." },
+                    { texto: "4 - Estoy en paro", delta: -15, msg: "Si piensas que soy una garrapata que vive de paguitas del Estado mal vamos." }
+                ]
+            },
+            {
+                titulo: "2. ¿Cuál de los siguientes comportamientos es más inaceptable?",
+                opciones: [
+                    { texto: "1 - Irse de putas", delta: 10, msg: "¡Correcto! Efectivamente un Alpha no necesita pagar por sexo, alguna que juegue este juego caerá." },
+                    { texto: "2 - Emborracharse hasta vomitar", delta: -15, msg: "Esto es lo mínimo que se le pide a un hombre." },
+                    { texto: "3 - Pelearse en un bar", delta: -10, msg: "Un hombre debe estar preparado en todo momento para una batalla." },
+                    { texto: "4 - Drogarse", delta: -5, msg: "Un Alpha debe mantenerse limpio la mayor parte del tiempo, pero no todo." }
+                ]
+            },
+            {
+                titulo: "3. ¿Cuáles son las cualidades que un hombre busca en una mujer?",
+                opciones: [
+                    { texto: "1 - Limpiar y cocinar", delta: 15, msg: "Felicidades, esto es lo que verdaderamente perdura y ayuda al hombre." },
+                    { texto: "2 - Atención y cariño", delta: -10, msg: "¿Qué tienes, 4 añitos? Eso se pierde, las mujeres son así." },
+                    { texto: "3 - Sexo", delta: 5, msg: "Es fundamental, tienes una visión de lo que es importante, pero en cuanto tengan un hijo y ya no tengan necesidad te dejarán con la polla en la mano." },
+                    { texto: "4 - Ser libre y empoderada", delta: -20, msg: "¡PUTA ROJA, acabas de perder todas las posibilidades!" }
+                ]
+            },
+            {
+                titulo: "4. ¿Cuál de las siguientes historias es verdadera?",
+                opciones: [
+                    { texto: "1 - Fui a una cena para conocer gente y acabé teniendo una orgía con los ojos tapados.", delta: -10, msg: "Te quedas corto/a... Esa solo es la punta del iceberg." },
+                    { texto: "2 - Cuando tengo sueño conduciendo me paro en las áreas de servicio y me masturbo.", delta: -10, msg: "Te quedas corto/a... Esa solo es la punta del iceberg." },
+                    { texto: "3 - Tengo un fetiche con las embarazadas.", delta: -10, msg: "Te quedas corto/a... Esa solo es la punta del iceberg." },
+                    { texto: "4 - Todas son verdaderas", delta: 10, msg: "Es la única respuesta aceptable." }
+                ]
+            }
+        ];
+
+        let indicePregunta = 0;
+        const pantallaTest = document.createElement('div');
+        tarjeta.appendChild(pantallaTest);
+
+        function renderizarPregunta() {
+            const actual = preguntas[indicePregunta];
+            pantallaTest.innerHTML = `<span class="etiqueta">Vamos a conocernos mejor (${indicePregunta + 1}/4)</span><h1 style="font-size: 1.15rem; margin-bottom: 14px;">${actual.titulo}</h1><div id="opciones-test" style="display: flex; flex-direction: column; gap: 9px;"></div><div id="feedback-test" class="texto-veredicto" style="display: none; margin-top: 14px;"></div><button id="btn-siguiente-test" class="btn-accion" style="display: none;">Siguiente 👉</button>`;
+
+            const contOpciones = document.getElementById('opciones-test');
+            const feedback = document.getElementById('feedback-test');
+            const btnSiguiente = document.getElementById('btn-siguiente-test');
+            let respondida = false;
+
+            actual.opciones.forEach(op => {
+                const btn = document.createElement('button');
+                btn.textContent = op.texto;
+                btn.style.cssText = "padding: 12px 14px; font-size: 0.92rem; text-align: left; border-radius: 10px; line-height: 1.3;";
+
+                btn.onclick = () => {
+                    if (respondida) return;
+                    respondida = true;
+                    actualizarPuntuacionGlobal(puntosGlobales + op.delta);
+                    const esPositiva = op.delta > 0;
+                    if (navigator.vibrate) navigator.vibrate(esPositiva ? 100 : [150, 50, 150]);
+
+                    btn.style.backgroundColor = esPositiva ? "#00d26a" : "#d90429";
+                    btn.style.borderColor = esPositiva ? "#ffffff" : "#ffd700";
+                    btn.style.color = esPositiva ? "#000" : "#fff";
+
+                    const signo = op.delta > 0 ? "+" + op.delta + "%" : op.delta + "%";
+                    feedback.style.borderLeftColor = esPositiva ? "#00d26a" : "#d90429";
+                    feedback.innerHTML = `<strong>(${signo} en compatibilidad):</strong> ${op.msg}`;
+                    feedback.style.display = 'block';
+
+                    btnSiguiente.textContent = indicePregunta < 3 ? "Siguiente pregunta 👉" : "Ver veredicto final 🏁";
+                    btnSiguiente.style.display = 'block';
+                };
+                contOpciones.appendChild(btn);
+            });
+
+            btnSiguiente.onclick = () => {
+                indicePregunta++;
+                if (indicePregunta < preguntas.length) {
+                    renderizarPregunta();
+                } else {
+                    pantallaTest.remove();
+                    const aprobado = puntosGlobales >= 50;
+                    const fraseFinal = aprobado
+                        ? `<strong>Has superado el interrogatorio con un ${puntosGlobales}%:</strong> Demuestras tener la mentalidad adecuada para sobrevivir a este Macho Alpha.`
+                        : `<strong>Has suspendido con un ${puntosGlobales}%:</strong> Claramente no estás preparado/a para tanta testosterona y sinceridad sin filtros.`;
+                    irAPantallaFinal(puntosGlobales + "%", fraseFinal, aprobado, false);
+                }
+            };
+        }
+        renderizarPregunta();
+    }
     let zonaUnicaSeleccionada = null;
     const resumenZonas = document.getElementById('resumen-zonas');
 
@@ -435,7 +534,7 @@
             clearInterval(intervalo);
             overlay.remove();
             actualizarPuntuacionGlobal(90);
-            irAPantallaFinal("10 / 10", "<strong>Sabia decisión bajo presión:</strong> Has salvado tus 50€ y el ego del Macho Alpha está a salvo.", true, true);
+            irAPantallaFinal("10 / 10", "<strong>Sabia decisión bajo presión:</strong> Has salvado tus 50€ y el ego del Macho Alpha está a salvo.", true, false);
         };
     }
     const palabrasBoton1 = ["Cariñoso", "Atento", "Inteligente", "Salvaje", "Atrevido", "Peligroso", "Forrado", "Máquina sexual", "20 CM", "Dios Griego"];
@@ -475,7 +574,7 @@
                 boton.style.borderColor = '#ff4d6d';
 
                 if (contadorBoton1 >= 11) {
-                    setTimeout(() => irAPantallaFinal("11 / 10", "<strong>Por fin has aprendido la lección, hoy follamos.</strong>", true, true), 550);
+                    setTimeout(() => irAPantallaFinal("11 / 10", "<strong>Por fin has aprendido la lección, hoy follamos.</strong>", true, false), 550);
                 } else {
                     avisoPersecucion.textContent = "¡Sigue intentándolo, sabes que soy mejor que eso!";
                     avisoPersecucion.style.display = 'block';
@@ -501,32 +600,39 @@
             boton.onclick = () => iniciarRedFlags();
         } else if (i === 6) {
             boton.onclick = () => {
-                actualizarPuntuacionGlobal(50);
-                irAPantallaFinal("6 / 10", "<strong>Aprobado por pena:</strong> Se nota que llevas un par de copas encima y te ha dado ternura.<div class='sello-pena'>🏅 Certificado: Aprobado por pura lástima</div>");
+                actualizarPuntuacionGlobal(55);
+                irAPantallaFinal(
+                    "6 / 10",
+                    "<strong>Aprobado justito:</strong> Para confirmar que no le apruebas por pena, demuestra qué parte te atrae de verdad.",
+                    false,
+                    true
+                );
             };
         } else if (i === 7) {
             boton.onclick = () => {
-                actualizarPuntuacionGlobal(70);
                 tarjeta.classList.add('temblando');
                 if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
-                setTimeout(() => irAPantallaFinal("7 / 10", "<strong>Terremoto de ego:</strong> Cuidado, si le das más cuerda te va a empezar a hablar de criptomonedas o de cómo sobreviviría en la selva."), 600);
+                setTimeout(() => iniciarTestConocernos(70), 500);
             };
         } else if (i === 8) {
             boton.onclick = () => {
-                actualizarPuntuacionGlobal(80);
-                boton.style.gridColumn = "span 5"; boton.textContent = "8 — ¡BUEN CRITERIO!"; boton.style.backgroundColor = "#d90429";
-                setTimeout(() => irAPantallaFinal("8 / 10", "<strong>Sobresaliente:</strong> Acabas de inflarle el pecho para los próximos tres años. Prepárate para que meta tripa cada vez que pases cerca.", false, true), 700);
+                boton.style.gridColumn = "span 5";
+                boton.textContent = "8 — ¡BUEN CRITERIO!";
+                boton.style.backgroundColor = "#d90429";
+                setTimeout(() => iniciarTestConocernos(80), 600);
             };
         } else if (i === 9) {
             boton.onclick = () => {
-                actualizarPuntuacionGlobal(90);
                 document.body.classList.add('flash');
-                setTimeout(() => { document.body.classList.remove('flash'); irAPantallaFinal("9 / 10", "<strong>Casi Dios:</strong> Claramente necesitas graduarte la vista o te está apuntando con algo. Le falta un hervor, pero tiene buen corazón.", false, true); }, 350);
+                setTimeout(() => {
+                    document.body.classList.remove('flash');
+                    iniciarTestConocernos(90);
+                }, 350);
             };
         } else if (i === 10) {
             boton.onclick = () => {
-                actualizarPuntuacionGlobal(100);
-                irAPantallaFinal("10 / 10", "<strong>Macho Lomo Plateado:</strong> ¡Enhorabuena! Ahora mismo está intentando contener las lágrimas de emoción. Invítale a una copa antes de que se desmaye.", true, true);
+                lanzarConfetiNativo();
+                setTimeout(() => iniciarTestConocernos(100), 400);
             };
         }
 

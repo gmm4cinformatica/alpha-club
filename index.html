@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Auditoría de Macho Alpha</title>
     <style>
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: #0d0d0d; color: #f5f5f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 15px; box-sizing: border-box; text-align: center; transition: filter 0.5s, background-color 0.3s; overflow-x: hidden; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: #0d0d0d; color: #f5f5f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 15px; box-sizing: border-box; text-align: center; transition: filter 0.5s, background-color 0.3s; overflow-x: hidden; user-select: none; -webkit-user-select: none; }
         .tarjeta { background-color: #1a1a1a; border: 1px solid #333; padding: 25px 18px; border-radius: 16px; max-width: 440px; width: 100%; box-shadow: 0 10px 30px rgba(217, 4, 41, 0.2); position: relative; z-index: 2; }
         .etiqueta { background-color: #d90429; color: white; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; letter-spacing: 1px; display: inline-block; margin-bottom: 10px; }
         h1 { font-size: 1.3rem; margin: 8px 0 20px 0; line-height: 1.3; }
@@ -13,7 +13,7 @@
         button { background-color: #262626; color: white; border: 1px solid #444; border-radius: 8px; padding: 15px 0; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: all 0.2s ease; touch-action: manipulation; }
         .btn-accion { width: 100%; background-color: #d90429; border-color: #ff4d6d; padding: 14px; margin-top: 15px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px; }
         .btn-accion:active { transform: scale(0.98); }
-        #pantalla-final, #pantalla-cuerpo, #pantalla-diagnostico-final { display: none; animation: aparecer 0.4s ease; }
+        #pantalla-final, #pantalla-cuerpo, #pantalla-diagnostico-final, #pantalla-jardin { display: none; animation: aparecer 0.4s ease; }
         .nota-grande { font-size: 2.4rem; font-weight: 900; color: #d90429; margin: 5px 0; }
         .texto-veredicto { font-size: 1rem; line-height: 1.45; padding: 14px; background-color: #242424; border-left: 4px solid #d90429; border-radius: 8px; text-align: left; margin-top: 12px; }
         .aviso-bloqueo { margin-top: 16px; font-size: 0.8rem; color: #777; text-transform: uppercase; letter-spacing: 1px; }
@@ -31,6 +31,8 @@
         .temblando { animation: temblor 0.4s ease-in-out; }
         .luto { filter: grayscale(100%); }
         .flash { background-color: #ffd700 !important; }
+        .gota-animada { opacity: 0; transition: all 0.5s ease-out; }
+        .gota-activa { opacity: 1 !important; transform: translate(18px, -18px); }
     </style>
 </head>
 <body>
@@ -48,10 +50,47 @@
         <div class="aviso-bloqueo">🔒 Voto definitivo. No se admiten devoluciones.</div>
     </div>
 
+    <!-- NUEVA PANTALLA BOTÓN 2 -->
+    <div id="pantalla-jardin">
+        <span class="etiqueta">Misión especial desbloqueada</span>
+        <h1 style="font-size: 1.45rem; color: #ffd700; margin-bottom: 8px;">"En el jardín del Señor todos tienen su función"</h1>
+        <p id="instruccion-jardin" style="font-size: 0.95rem; color: #ff4d6d; font-weight: bold; margin: 0 0 10px 0;">👇 ¡PULSA LO MÁS RÁPIDO QUE PUEDAS! 👇</p>
+
+        <div id="zona-toque-jardin" style="background: #141414; border: 2px dashed #444; border-radius: 14px; padding: 10px; cursor: pointer; touch-action: manipulation;">
+            <svg width="240" height="210" viewBox="0 0 240 210">
+                <!-- Base esquemática -->
+                <circle cx="55" cy="148" r="22" fill="#2c2c2c" stroke="#777" stroke-width="2.5" />
+                <circle cx="72" cy="162" r="22" fill="#2c2c2c" stroke="#777" stroke-width="2.5" />
+                
+                <!-- Cuerpo dinámico que sube y crece -->
+                <g id="grupo-falo" style="transform-origin: 65px 145px; transform: rotate(55deg) scale(0.75); transition: transform 0.08s ease-out;">
+                    <rect x="52" y="45" width="26" height="105" rx="13" fill="#e07a5f" stroke="#ff9f87" stroke-width="2.5" />
+                    <path d="M50 52 C50 28, 80 28, 80 52 Z" fill="#d90429" stroke="#ff8fa3" stroke-width="2.5" />
+                    <line x1="65" y1="30" x2="65" y2="38" stroke="#141414" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+
+                <!-- Gotitas finales -->
+                <g id="grupo-gotas" class="gota-animada">
+                    <path d="M165 40 C165 40, 173 52, 165 56 C157 52, 165 40, 165 40 Z" fill="#ffffff" />
+                    <path d="M188 55 C188 55, 198 68, 188 73 C178 68, 188 55, 188 55 Z" fill="#ffffff" />
+                    <path d="M175 22 C175 22, 182 32, 175 36 C168 32, 175 22, 175 22 Z" fill="#ffffff" />
+                    <circle cx="198" cy="36" r="4" fill="#ffffff" />
+                    <circle cx="155" cy="28" r="3.5" fill="#ffffff" />
+                </g>
+            </svg>
+            <div style="width: 85%; height: 8px; background: #262626; border-radius: 99px; margin: 5px auto; overflow: hidden;">
+                <div id="barra-jardin" style="width: 0%; height: 100%; background: linear-gradient(90deg, #d90429, #ffd700); transition: width 0.08s;"></div>
+            </div>
+        </div>
+
+        <div id="resultado-jardin" class="texto-veredicto" style="display: none; text-align: center; border-left: none; border: 2px solid #00d26a; background: rgba(0, 210, 106, 0.1);"></div>
+        <div class="aviso-bloqueo" id="bloqueo-jardin" style="display: none;">🔒 Misión cumplida. No se admiten devoluciones.</div>
+    </div>
+
     <div id="pantalla-cuerpo">
         <span class="etiqueta" id="badge-nota-cuerpo"></span>
         <div class="texto-veredicto" id="frase-previa-cuerpo" style="margin-top: 5px; margin-bottom: 12px;"></div>
-        <h1 style="font-size: 1.1rem; margin: 10px 0 8px 0;">Ahora señala qué zonas te gustan más:</h1>
+        <h1 style="font-size: 1.1rem; margin: 10px 0 8px 0;">Ahora señala la zona que más te gusta (solo una):</h1>
 
         <div class="siluetas-grid">
             <div>
@@ -76,25 +115,19 @@
             <div>
                 <div class="vista-titulo">Trasera</div>
                 <svg width="100%" height="230" viewBox="0 0 180 250">
-                    <circle class="zona-cuerpo" data-parte="La nuca" cx="90" cy="28" r="20" />
-                    <text class="etiqueta-svg" x="90" y="31">NUCA</text>
-                    <rect class="zona-cuerpo" data-parte="La espalda" x="62" y="54" width="56" height="65" rx="8" />
-                    <text class="etiqueta-svg" x="90" y="90">ESPALDA</text>
-                    <rect class="zona-cuerpo" data-parte="Los brazos" x="34" y="56" width="22" height="75" rx="10" />
-                    <text class="etiqueta-svg" x="45" y="96">BRZ</text>
-                    <rect class="zona-cuerpo" data-parte="Los brazos" x="124" y="56" width="22" height="75" rx="10" />
-                    <text class="etiqueta-svg" x="135" y="96">BRZ</text>
+                    <circle fill="#1e1e1e" stroke="#3a3a3a" stroke-width="2" cx="90" cy="28" r="20" />
+                    <rect fill="#1e1e1e" stroke="#3a3a3a" stroke-width="2" x="62" y="54" width="56" height="65" rx="8" />
+                    <rect fill="#1e1e1e" stroke="#3a3a3a" stroke-width="2" x="34" y="56" width="22" height="75" rx="10" />
+                    <rect fill="#1e1e1e" stroke="#3a3a3a" stroke-width="2" x="124" y="56" width="22" height="75" rx="10" />
                     <rect class="zona-cuerpo" data-parte="El culo" x="62" y="124" width="56" height="30" rx="10" />
                     <text class="etiqueta-svg" x="90" y="142">🍑 CULO</text>
-                    <rect class="zona-cuerpo" data-parte="Las piernas" x="62" y="159" width="24" height="80" rx="8" />
-                    <text class="etiqueta-svg" x="74" y="200">PRN</text>
-                    <rect class="zona-cuerpo" data-parte="Las piernas" x="94" y="159" width="24" height="80" rx="8" />
-                    <text class="etiqueta-svg" x="106" y="200">PRN</text>
+                    <rect fill="#1e1e1e" stroke="#3a3a3a" stroke-width="2" x="62" y="159" width="24" height="80" rx="8" />
+                    <rect fill="#1e1e1e" stroke="#3a3a3a" stroke-width="2" x="94" y="159" width="24" height="80" rx="8" />
                 </svg>
             </div>
         </div>
 
-        <div class="lista-seleccion" id="resumen-zonas">Toca las zonas que quieras marcar</div>
+        <div class="lista-seleccion" id="resumen-zonas">Toca una zona para marcarla</div>
         <button id="btn-confirmar-cuerpo" class="btn-accion">Aceptar</button>
     </div>
 
@@ -110,6 +143,7 @@
     const pantallaFinal = document.getElementById('pantalla-final');
     const pantallaCuerpo = document.getElementById('pantalla-cuerpo');
     const pantallaDiagnosticoFinal = document.getElementById('pantalla-diagnostico-final');
+    const pantallaJardin = document.getElementById('pantalla-jardin');
     const notaFinal = document.getElementById('nota-final');
     const cajaResultado = document.getElementById('resultado');
     const contenedor = document.getElementById('contenedor-botones');
@@ -121,11 +155,7 @@
     const todosLosBotones = [];
 
     const avisoPersecucion = document.createElement('div');
-    avisoPersecucion.style.color = '#ff4d6d';
-    avisoPersecucion.style.fontWeight = 'bold';
-    avisoPersecucion.style.fontSize = '0.95rem';
-    avisoPersecucion.style.marginBottom = '15px';
-    avisoPersecucion.style.display = 'none';
+    avisoPersecucion.style.cssText = "color:#ff4d6d;font-weight:bold;font-size:0.95rem;margin-bottom:15px;display:none;";
     pantallaVotacion.insertBefore(avisoPersecucion, contenedor);
 
     function lanzarConfetiNativo() {
@@ -158,51 +188,155 @@
         }
     }
 
-    const zonasSeleccionadas = new Set();
+    // Lógica del juego interactivo del Botón 2
+    function iniciarJuegoJardin() {
+        pantallaVotacion.style.display = 'none';
+        pantallaJardin.style.display = 'block';
+
+        const zonaToque = document.getElementById('zona-toque-jardin');
+        const grupoFalo = document.getElementById('grupo-falo');
+        const grupoGotas = document.getElementById('grupo-gotas');
+        const barraJardin = document.getElementById('barra-jardin');
+        const resultadoJardin = document.getElementById('resultado-jardin');
+        const instruccionJardin = document.getElementById('instruccion-jardin');
+
+        let nivel = 0; // de 0 a 100
+        let completado = false;
+
+        function actualizarVisual() {
+            const angulo = 55 - (nivel * 0.25); // Sube de 55° (caído) hasta 30° (arriba)
+            const escala = 0.75 + (nivel * 0.005); // Crece de 0.75 a 1.25
+            grupoFalo.style.transform = `rotate(${angulo}deg) scale(${escala})`;
+            barraJardin.style.width = nivel + '%';
+        }
+
+        // Baja ligeramente si deja de pulsar rápido
+        const decaimiento = setInterval(() => {
+            if (!completado && nivel > 0) {
+                nivel = Math.max(0, nivel - 2);
+                actualizarVisual();
+            }
+        }, 120);
+
+        const impulsar = (e) => {
+            e.preventDefault();
+            if (completado) return;
+
+            nivel = Math.min(100, nivel + 8);
+            actualizarVisual();
+            if (navigator.vibrate) navigator.vibrate(35);
+
+            if (nivel >= 100) {
+                completado = true;
+                clearInterval(decaimiento);
+                grupoGotas.classList.add('gota-activa');
+                if (navigator.vibrate) navigator.vibrate([150, 80, 300]);
+                lanzarConfetiNativo();
+
+                instruccionJardin.textContent = "💦 ¡OBJETIVO CUMPLIDO! 💦";
+                instruccionJardin.style.color = "#00d26a";
+                zonaToque.style.borderColor = "#00d26a";
+
+                resultadoJardin.innerHTML = "<strong style='font-size:1.15rem;color:#00d26a;'>Enhorabuena, has encontrado tu funcionalidad.</strong>";
+                resultadoJardin.style.display = 'block';
+                document.getElementById('bloqueo-jardin').style.display = 'block';
+            }
+        };
+
+        zonaToque.addEventListener('touchstart', impulsar);
+        zonaToque.addEventListener('click', impulsar);
+    }
+
+    let zonaUnicaSeleccionada = null;
     const resumenZonas = document.getElementById('resumen-zonas');
 
     document.querySelectorAll('.zona-cuerpo').forEach(zona => {
         zona.addEventListener('click', () => {
             const nombreParte = zona.getAttribute('data-parte');
-            const mismasZonas = document.querySelectorAll('.zona-cuerpo[data-parte="' + nombreParte + '"]');
+            document.querySelectorAll('.zona-cuerpo').forEach(z => z.classList.remove('seleccionada'));
 
-            if (zonasSeleccionadas.has(nombreParte)) {
-                zonasSeleccionadas.delete(nombreParte);
-                mismasZonas.forEach(z => z.classList.remove('seleccionada'));
+            if (zonaUnicaSeleccionada === nombreParte) {
+                zonaUnicaSeleccionada = null;
+                resumenZonas.textContent = "Toca una zona para marcarla";
             } else {
-                zonasSeleccionadas.add(nombreParte);
-                mismasZonas.forEach(z => z.classList.add('seleccionada'));
+                zonaUnicaSeleccionada = nombreParte;
+                document.querySelectorAll('.zona-cuerpo[data-parte="' + nombreParte + '"]').forEach(z => z.classList.add('seleccionada'));
+                resumenZonas.textContent = "Marcado: " + nombreParte;
             }
-            resumenZonas.textContent = zonasSeleccionadas.size === 0 ? "Toca las zonas que quieras marcar" : "Marcado: " + Array.from(zonasSeleccionadas).join(", ");
         });
     });
 
     document.getElementById('btn-confirmar-cuerpo').onclick = () => {
-        if (zonasSeleccionadas.size === 0) {
-            alert("Toca al menos una parte del cuerpo antes de aceptar.");
-            return;
-        }
-        const lista = Array.from(zonasSeleccionadas);
+        if (!zonaUnicaSeleccionada) { alert("Toca una parte del cuerpo antes de aceptar."); return; }
         let fraseAnatomia = "";
-
-        if (zonasSeleccionadas.has("El paquete") && zonasSeleccionadas.has("El culo")) {
-            fraseAnatomia = "<strong>Sin filtros:</strong> Has marcado <em>" + lista.join(", ") + "</em>. Vas a por todas hoy. Enséñale esta pantalla y deja de perder el tiempo.";
-        } else if (zonasSeleccionadas.has("El paquete")) {
-            fraseAnatomia = "<strong>Directo al grano:</strong> Has señalado <em>" + lista.join(", ") + "</em>. Se acabó la auditoría: enséñale el móvil ya mismo.";
-        } else if (zonasSeleccionadas.has("El culo")) {
-            fraseAnatomia = "<strong>Buen ojo trasero:</strong> Has marcado <em>" + lista.join(", ") + "</em>. Ahora toca comprobar si cumple en persona.";
-        } else if (zonasSeleccionadas.size >= 4) {
-            fraseAnatomia = "<strong>Ansia viva detectada:</strong> Has marcado prácticamente el cuerpo entero (<em>" + lista.join(", ") + "</em>). Si se entera no cabe por la puerta hoy.";
+        if (zonaUnicaSeleccionada === "El paquete") {
+            fraseAnatomia = "<strong>Directo al grano:</strong> Has elegido <em>El paquete</em>. Se acabó la auditoría: enséñale el móvil ya mismo.";
+        } else if (zonaUnicaSeleccionada === "El culo") {
+            fraseAnatomia = "<strong>Buen ojo trasero:</strong> Has elegido <em>El culo</em>. Ahora toca comprobar si cumple en persona.";
         } else {
-            fraseAnatomia = "<strong>Selección registrada (" + lista.join(", ") + "):</strong> Criterio impecable. Ahora díselo a la cara antes de que se le suba demasiado.";
+            fraseAnatomia = "<strong>Selección registrada (" + zonaUnicaSeleccionada + "):</strong> Criterio impecable. Ahora díselo a la cara antes de que se le suba demasiado.";
         }
-
         pantallaCuerpo.style.display = 'none';
         document.getElementById('nota-final-cuerpo').textContent = notaActualTexto;
         document.getElementById('texto-final-anatomia').innerHTML = fraseAnatomia;
         pantallaDiagnosticoFinal.style.display = 'block';
         lanzarConfetiNativo();
     };
+
+    function activarSecuestroDeEgo() {
+        if (navigator.vibrate) navigator.vibrate([300, 100, 300, 100, 500]);
+        const overlay = document.createElement('div');
+        overlay.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;background:#800016;color:#fff;z-index:99999;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px;box-sizing:border-box;text-align:center;";
+        overlay.innerHTML = `<div style="font-size:4rem;margin-bottom:10px;">🚨</div><h2 style="margin:0 0 12px 0;font-size:1.5rem;text-transform:uppercase;">Protocolo de venganza activado</h2><p style="font-size:1.05rem;line-height:1.4;max-width:340px;margin-bottom:20px;">Has rechazado corregir tu error. Iniciando <strong>Bizum automático de 50€</strong> a este Macho Alpha por daños morales en...</p><div id="cuenta-atras-bizum" style="font-size:3.5rem;font-weight:900;color:#ffd700;margin-bottom:25px;">5</div><button id="btn-arrepentirse" style="background:#00d26a;color:#000;border:none;padding:16px 22px;border-radius:10px;font-size:1rem;font-weight:900;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.5);">🛑 ¡Cancelar Bizum y darle un 10!</button>`;
+        document.body.appendChild(overlay);
+
+        let segundos = 5;
+        const reloj = document.getElementById('cuenta-atras-bizum');
+        const intervalo = setInterval(() => {
+            segundos--;
+            if (segundos > 0) {
+                reloj.textContent = segundos;
+                if (navigator.vibrate) navigator.vibrate(150);
+            } else {
+                clearInterval(intervalo);
+                reloj.style.fontSize = "1.6rem";
+                reloj.textContent = "💸 ¡TRANSFERENCIA ENVIADA!";
+            }
+        }, 1000);
+
+        document.getElementById('btn-arrepentirse').onclick = () => {
+            clearInterval(intervalo);
+            overlay.remove();
+            irAPantallaFinal("10 / 10", "<strong>Sabia decisión bajo presión:</strong> Has salvado tus 50€ y el ego del Macho Alpha está a salvo.", true, true);
+        };
+    }
+    const palabrasBoton1 = ["Cariñoso", "Atento", "Inteligente", "Salvaje", "Atrevido", "Peligroso", "Forrado", "Máquina sexual", "20 CM", "Dios Griego"];
+
+    const contenedorProgreso = document.createElement('div');
+    contenedorProgreso.style.cssText = "display:none;margin-bottom:16px;";
+    const textoProgreso = document.createElement('div');
+    textoProgreso.style.cssText = "font-size:0.78rem;color:#aaa;margin-bottom:6px;font-weight:bold;text-transform:uppercase;letter-spacing:0.5px;";
+    const fondoBarra = document.createElement('div');
+    fondoBarra.style.cssText = "width:100%;height:10px;background:#2a2a2a;border-radius:999px;overflow:hidden;border:1px solid #444;";
+    const rellenoBarra = document.createElement('div');
+    rellenoBarra.style.cssText = "width:0%;height:100%;background:linear-gradient(90deg,#d90429,#ff4d6d);transition:width 0.25s ease;";
+    fondoBarra.appendChild(rellenoBarra);
+    contenedorProgreso.appendChild(textoProgreso);
+    contenedorProgreso.appendChild(fondoBarra);
+    pantallaVotacion.insertBefore(contenedorProgreso, contenedor);
+
+    function mostrarPalabraGigante(texto) {
+        const cartel = document.createElement('div');
+        cartel.textContent = texto;
+        cartel.style.cssText = "position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.6);font-size:3.2rem;font-weight:900;color:#ffd700;text-shadow:0 6px 25px rgba(0,0,0,0.95),0 0 15px #d90429;text-transform:uppercase;pointer-events:none;z-index:10000;width:90%;text-align:center;line-height:1.1;opacity:1;transition:transform 0.7s cubic-bezier(0.16,1,0.3,1),opacity 0.7s ease-out;";
+        document.body.appendChild(cartel);
+        requestAnimationFrame(() => {
+            cartel.style.transform = 'translate(-50%, -50%) scale(1.15)';
+            setTimeout(() => { cartel.style.opacity = '0'; }, 350);
+        });
+        setTimeout(() => cartel.remove(), 800);
+    }
+
     for (let i = 1; i <= 10; i++) {
         const boton = document.createElement('button');
         boton.textContent = i;
@@ -211,6 +345,15 @@
         if (i === 1) {
             const perseguir = (e) => {
                 e.preventDefault();
+                const toqueActual = contadorBoton1;
+                if (palabrasBoton1[toqueActual - 1]) mostrarPalabraGigante(palabrasBoton1[toqueActual - 1]);
+
+                contenedorProgreso.style.display = 'block';
+                const porcentaje = Math.min(toqueActual * 10, 100);
+                rellenoBarra.style.width = porcentaje + '%';
+                textoProgreso.textContent = "Nivel de Alpha desbloqueado: " + porcentaje + "% (" + toqueActual + "/10)";
+                if (toqueActual === 10) rellenoBarra.style.background = 'linear-gradient(90deg, #ffd700, #00d26a)';
+
                 if (contadorBoton1 === 1) {
                     todosLosBotones.forEach((btn, idx) => {
                         if (idx !== 0) { btn.disabled = true; btn.style.opacity = '0.25'; btn.style.cursor = 'not-allowed'; }
@@ -222,7 +365,7 @@
                 boton.style.borderColor = '#ff4d6d';
 
                 if (contadorBoton1 >= 11) {
-                    irAPantallaFinal("11 / 10", "<strong>Por fin has aprendido la lección, hoy follamos.</strong>", true, true);
+                    setTimeout(() => irAPantallaFinal("11 / 10", "<strong>Por fin has aprendido la lección, hoy follamos.</strong>", true, true), 550);
                 } else {
                     avisoPersecucion.textContent = "¡Sigue intentándolo, sabes que soy mejor que eso!";
                     avisoPersecucion.style.display = 'block';
@@ -232,15 +375,13 @@
             boton.addEventListener('touchstart', perseguir);
             boton.addEventListener('click', perseguir);
         } else if (i === 2) {
-            boton.onclick = () => {
-                boton.textContent = "9"; boton.style.backgroundColor = "#00d26a"; boton.style.color = "#000";
-                if (navigator.vibrate) navigator.vibrate(200);
-                setTimeout(() => irAPantallaFinal("9 / 10", "<strong>Error de dedo detectado (2 ➔ 9):</strong> El sistema sabe que querías darle un 9 pero te tembló el pulso ante tanta masculinidad.", false, true), 700);
-            };
+            boton.onclick = () => iniciarJuegoJardin();
         } else if (i === 3) {
             boton.onclick = () => {
-                if (confirm("⚠️ ALERTA DE EGO: Este ejemplar tiene la autoestima de cristal y podría ponerse a llorar aquí mismo. ¿Seguro que quieres darle un 3?")) {
-                    irAPantallaFinal("3 / 10", "<strong>Crueldad confirmada:</strong> Has elegido la violencia. No le mires a los ojos durante los próximos 5 minutos.");
+                if (confirm("⚠️ Alerta de Seguridad: El teléfono ha sido vulnerado, debe volver a votar para que sus datos vuelvan a estar seguros.")) {
+                    boton.disabled = true; boton.style.opacity = '0.25'; boton.style.cursor = 'not-allowed'; boton.textContent = "🔒";
+                } else {
+                    activarSecuestroDeEgo();
                 }
             };
         } else if (i === 4) {

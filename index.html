@@ -6,15 +6,20 @@
     <title>Auditoría de Macho Alpha</title>
     <style>
         body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: #0d0d0d; color: #f5f5f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 15px; box-sizing: border-box; text-align: center; transition: filter 0.5s, background-color 0.3s; overflow-x: hidden; user-select: none; -webkit-user-select: none; }
-        .tarjeta { background-color: #1a1a1a; border: 1px solid #333; padding: 25px 18px; border-radius: 16px; max-width: 440px; width: 100%; box-shadow: 0 10px 30px rgba(217, 4, 41, 0.2); position: relative; z-index: 2; }
+        .tarjeta { background-color: #1a1a1a; border: 1px solid #333; padding: 22px 18px; border-radius: 16px; max-width: 440px; width: 100%; box-shadow: 0 10px 30px rgba(217, 4, 41, 0.2); position: relative; z-index: 2; }
+        .barra-global-contenedor { background: #141414; border: 1px solid #2e2e2e; border-radius: 10px; padding: 10px 12px; margin-bottom: 18px; }
+        .barra-global-info { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+        .barra-global-fondo { width: 100%; height: 10px; background: #2a2a2a; border-radius: 999px; overflow: hidden; position: relative; }
+        .barra-global-relleno { width: 0%; height: 100%; background: #d90429; transition: width 0.3s ease, background-color 0.3s ease; }
+        .marca-aprobado { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #ffffff; opacity: 0.6; }
         .etiqueta { background-color: #d90429; color: white; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; letter-spacing: 1px; display: inline-block; margin-bottom: 10px; }
-        h1 { font-size: 1.3rem; margin: 8px 0 20px 0; line-height: 1.3; }
+        h1 { font-size: 1.3rem; margin: 8px 0 18px 0; line-height: 1.3; }
         .botones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
         button { background-color: #262626; color: white; border: 1px solid #444; border-radius: 8px; padding: 15px 0; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: all 0.2s ease; touch-action: manipulation; }
         .btn-accion { width: 100%; background-color: #d90429; border-color: #ff4d6d; padding: 14px; margin-top: 15px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px; }
         .btn-accion:active { transform: scale(0.98); }
-        #pantalla-final, #pantalla-cuerpo, #pantalla-diagnostico-final, #pantalla-jardin { display: none; animation: aparecer 0.4s ease; }
-        .nota-grande { font-size: 2.4rem; font-weight: 900; color: #d90429; margin: 5px 0; }
+        #pantalla-votacion, #pantalla-final, #pantalla-cuerpo, #pantalla-diagnostico-final, #pantalla-jardin { display: none; animation: aparecer 0.4s ease; }
+        .nota-grande { font-size: 2.3rem; font-weight: 900; color: #d90429; margin: 5px 0; }
         .texto-veredicto { font-size: 1rem; line-height: 1.45; padding: 14px; background-color: #242424; border-left: 4px solid #d90429; border-radius: 8px; text-align: left; margin-top: 12px; }
         .aviso-bloqueo { margin-top: 16px; font-size: 0.8rem; color: #777; text-transform: uppercase; letter-spacing: 1px; }
         .sello-pena { margin-top: 10px; border: 2px dashed #ff4d6d; color: #ff4d6d; padding: 8px 10px; border-radius: 6px; font-weight: bold; font-size: 0.85rem; text-transform: uppercase; text-align: center; transform: rotate(-1.5deg); background-color: rgba(217, 4, 41, 0.1); }
@@ -37,39 +42,54 @@
 </head>
 <body>
 <div class="tarjeta" id="tarjeta">
+    <div class="barra-global-contenedor">
+        <div class="barra-global-info">
+            <span id="global-estado" style="color: #ff4d6d;">💔 INCOMPATIBLE (0%)</span>
+            <span style="color: #888;">Compatibilidad: 50%</span>
+        </div>
+        <div class="barra-global-fondo">
+            <div class="marca-aprobado" title="Corte de compatibilidad"></div>
+            <div class="barra-global-relleno" id="global-relleno"></div>
+        </div>
+    </div>
+
+    <div id="pantalla-intro">
+        <span class="etiqueta">Auditoría Oficial</span>
+        <h1>Test de Compatibilidad de Macho Alpha</h1>
+        <div class="texto-veredicto" style="margin-bottom: 18px;">
+            Estás a punto de evaluar tu afinidad con el ejemplar que lleva esta camiseta.<br><br>
+            • Cada respuesta sumará o restará puntos en la <strong>barra de compatibilidad</strong>.<br>
+            • Necesitas alcanzar al menos el <strong>50 %</strong> para ser compatibles.
+        </div>
+        <button id="btn-empezar" class="btn-accion">Comenzar test 👉</button>
+    </div>
+
     <div id="pantalla-votacion">
-        <span class="etiqueta">Testosterona en peligro</span>
-        <h1>Evalúa objetivamente a este ejemplar de Macho Alpha:</h1>
+        <span class="etiqueta">Fase 1: Nota inicial</span>
+        <h1>Evalúa objetivamente a este ejemplar:</h1>
         <div class="botones" id="contenedor-botones"></div>
     </div>
 
     <div id="pantalla-final">
-        <span class="etiqueta">Veredicto registrado</span>
+        <span class="etiqueta" id="etiqueta-veredicto">Veredicto registrado</span>
         <div class="nota-grande" id="nota-final"></div>
         <div class="texto-veredicto" id="resultado"></div>
-        <div class="aviso-bloqueo">🔒 Voto definitivo. No se admiten devoluciones.</div>
+        <div class="aviso-bloqueo">🔒 Test cerrado. No se admiten devoluciones.</div>
     </div>
-
-    <!-- NUEVA PANTALLA BOTÓN 2 -->
     <div id="pantalla-jardin">
-        <span class="etiqueta">Misión especial desbloqueada</span>
-        <h1 style="font-size: 1.45rem; color: #ffd700; margin-bottom: 8px;">"En el jardín del Señor todos tienen su función"</h1>
+        <span class="etiqueta">Prueba de aptitud</span>
+        <h1 style="font-size: 1.35rem; color: #ffd700; margin-bottom: 8px;">"En el jardín del Señor todos tienen su función"</h1>
         <p id="instruccion-jardin" style="font-size: 0.95rem; color: #ff4d6d; font-weight: bold; margin: 0 0 10px 0;">👇 ¡PULSA LO MÁS RÁPIDO QUE PUEDAS! 👇</p>
 
         <div id="zona-toque-jardin" style="background: #141414; border: 2px dashed #444; border-radius: 14px; padding: 10px; cursor: pointer; touch-action: manipulation;">
-            <svg width="240" height="210" viewBox="0 0 240 210">
-                <!-- Base esquemática -->
+            <svg width="240" height="200" viewBox="0 0 240 210">
                 <circle cx="55" cy="148" r="22" fill="#2c2c2c" stroke="#777" stroke-width="2.5" />
                 <circle cx="72" cy="162" r="22" fill="#2c2c2c" stroke="#777" stroke-width="2.5" />
-                
-                <!-- Cuerpo dinámico que sube y crece -->
                 <g id="grupo-falo" style="transform-origin: 65px 145px; transform: rotate(55deg) scale(0.75); transition: transform 0.08s ease-out;">
                     <rect x="52" y="45" width="26" height="105" rx="13" fill="#e07a5f" stroke="#ff9f87" stroke-width="2.5" />
                     <path d="M50 52 C50 28, 80 28, 80 52 Z" fill="#d90429" stroke="#ff8fa3" stroke-width="2.5" />
                     <line x1="65" y1="30" x2="65" y2="38" stroke="#141414" stroke-width="2.5" stroke-linecap="round" />
                 </g>
-
-                <!-- Gotitas finales -->
                 <g id="grupo-gotas" class="gota-animada">
                     <path d="M165 40 C165 40, 173 52, 165 56 C157 52, 165 40, 165 40 Z" fill="#ffffff" />
                     <path d="M188 55 C188 55, 198 68, 188 73 C178 68, 188 55, 188 55 Z" fill="#ffffff" />
@@ -84,18 +104,18 @@
         </div>
 
         <div id="resultado-jardin" class="texto-veredicto" style="display: none; text-align: center; border-left: none; border: 2px solid #00d26a; background: rgba(0, 210, 106, 0.1);"></div>
-        <div class="aviso-bloqueo" id="bloqueo-jardin" style="display: none;">🔒 Misión cumplida. No se admiten devoluciones.</div>
+        <div class="aviso-bloqueo" id="bloqueo-jardin" style="display: none;">🔒 Compatibilidad confirmada. No se admiten devoluciones.</div>
     </div>
 
     <div id="pantalla-cuerpo">
         <span class="etiqueta" id="badge-nota-cuerpo"></span>
         <div class="texto-veredicto" id="frase-previa-cuerpo" style="margin-top: 5px; margin-bottom: 12px;"></div>
-        <h1 style="font-size: 1.1rem; margin: 10px 0 8px 0;">Ahora señala la zona que más te gusta (solo una):</h1>
+        <h1 style="font-size: 1.05rem; margin: 10px 0 8px 0;">Bonus (+5%): Señala la zona que más te gusta (solo una):</h1>
 
         <div class="siluetas-grid">
             <div>
                 <div class="vista-titulo">Frontal</div>
-                <svg width="100%" height="230" viewBox="0 0 180 250">
+                <svg width="100%" height="220" viewBox="0 0 180 250">
                     <circle class="zona-cuerpo" data-parte="La cara" cx="90" cy="28" r="20" />
                     <text class="etiqueta-svg" x="90" y="31">CARA</text>
                     <rect class="zona-cuerpo" data-parte="El pecho" x="62" y="54" width="56" height="65" rx="8" />
@@ -114,7 +134,7 @@
             </div>
             <div>
                 <div class="vista-titulo">Trasera</div>
-                <svg width="100%" height="230" viewBox="0 0 180 250">
+                <svg width="100%" height="220" viewBox="0 0 180 250">
                     <circle fill="#1e1e1e" stroke="#3a3a3a" stroke-width="2" cx="90" cy="28" r="20" />
                     <rect fill="#1e1e1e" stroke="#3a3a3a" stroke-width="2" x="62" y="54" width="56" height="65" rx="8" />
                     <rect fill="#1e1e1e" stroke="#3a3a3a" stroke-width="2" x="34" y="56" width="22" height="75" rx="10" />
@@ -132,13 +152,14 @@
     </div>
 
     <div id="pantalla-diagnostico-final">
-        <span class="etiqueta">Informe anatómico cerrado</span>
-        <div class="nota-grande" id="nota-final-cuerpo"></div>
-        <div class="texto-veredicto" id="texto-final-anatomia"></div>
+        <span class="etiqueta" style="background-color: #00d26a; color: #000;">❤️ COMPATIBLES</span>
+        <div class="nota-grande" id="nota-final-cuerpo" style="color: #00d26a;"></div>
+        <div class="texto-veredicto" id="texto-final-anatomia" style="border-left-color: #00d26a;"></div>
         <div class="aviso-bloqueo">🔒 Auditoría finalizada. Ya puedes decírselo a la cara.</div>
     </div>
 </div>
 <script>
+    const pantallaIntro = document.getElementById('pantalla-intro');
     const pantallaVotacion = document.getElementById('pantalla-votacion');
     const pantallaFinal = document.getElementById('pantalla-final');
     const pantallaCuerpo = document.getElementById('pantalla-cuerpo');
@@ -149,10 +170,32 @@
     const contenedor = document.getElementById('contenedor-botones');
     const tarjeta = document.getElementById('tarjeta');
 
-    let clicksBoton5 = 0;
+    const globalEstado = document.getElementById('global-estado');
+    const globalRelleno = document.getElementById('global-relleno');
+
+    let puntosGlobales = 0;
     let contadorBoton1 = 1;
     let notaActualTexto = "";
     const todosLosBotones = [];
+
+    function actualizarPuntuacionGlobal(nuevoValor) {
+        puntosGlobales = Math.max(0, Math.min(100, Math.round(nuevoValor)));
+        globalRelleno.style.width = puntosGlobales + '%';
+        if (puntosGlobales >= 50) {
+            globalEstado.textContent = "❤️ COMPATIBLE (" + puntosGlobales + "%)";
+            globalEstado.style.color = "#00d26a";
+            globalRelleno.style.backgroundColor = "#00d26a";
+        } else {
+            globalEstado.textContent = "💔 INCOMPATIBLE (" + puntosGlobales + "%)";
+            globalEstado.style.color = "#ff4d6d";
+            globalRelleno.style.backgroundColor = "#d90429";
+        }
+    }
+
+    document.getElementById('btn-empezar').onclick = () => {
+        pantallaIntro.style.display = 'none';
+        pantallaVotacion.style.display = 'block';
+    };
 
     const avisoPersecucion = document.createElement('div');
     avisoPersecucion.style.cssText = "color:#ff4d6d;font-weight:bold;font-size:0.95rem;margin-bottom:15px;display:none;";
@@ -182,16 +225,23 @@
             document.getElementById('frase-previa-cuerpo').innerHTML = textoHTML;
             pantallaCuerpo.style.display = 'block';
         } else {
+            const compatible = puntosGlobales >= 50;
+            const etiq = document.getElementById('etiqueta-veredicto');
+            etiq.textContent = compatible ? "❤️ COMPATIBLES" : "💔 INCOMPATIBLES";
+            etiq.style.backgroundColor = compatible ? "#00d26a" : "#d90429";
+            etiq.style.color = compatible ? "#000" : "#fff";
+            notaFinal.style.color = compatible ? "#00d26a" : "#d90429";
             notaFinal.textContent = notaTexto;
+            cajaResultado.style.borderLeftColor = compatible ? "#00d26a" : "#d90429";
             cajaResultado.innerHTML = textoHTML;
             pantallaFinal.style.display = 'block';
         }
     }
 
-    // Lógica del juego interactivo del Botón 2
     function iniciarJuegoJardin() {
         pantallaVotacion.style.display = 'none';
         pantallaJardin.style.display = 'block';
+        actualizarPuntuacionGlobal(20);
 
         const zonaToque = document.getElementById('zona-toque-jardin');
         const grupoFalo = document.getElementById('grupo-falo');
@@ -200,17 +250,17 @@
         const resultadoJardin = document.getElementById('resultado-jardin');
         const instruccionJardin = document.getElementById('instruccion-jardin');
 
-        let nivel = 0; // de 0 a 100
+        let nivel = 0;
         let completado = false;
 
         function actualizarVisual() {
-            const angulo = 55 - (nivel * 0.25); // Sube de 55° (caído) hasta 30° (arriba)
-            const escala = 0.75 + (nivel * 0.005); // Crece de 0.75 a 1.25
+            const angulo = 55 - (nivel * 0.25);
+            const escala = 0.75 + (nivel * 0.005);
             grupoFalo.style.transform = `rotate(${angulo}deg) scale(${escala})`;
             barraJardin.style.width = nivel + '%';
+            actualizarPuntuacionGlobal(20 + (nivel * 0.4));
         }
 
-        // Baja ligeramente si deja de pulsar rápido
         const decaimiento = setInterval(() => {
             if (!completado && nivel > 0) {
                 nivel = Math.max(0, nivel - 2);
@@ -221,7 +271,6 @@
         const impulsar = (e) => {
             e.preventDefault();
             if (completado) return;
-
             nivel = Math.min(100, nivel + 8);
             actualizarVisual();
             if (navigator.vibrate) navigator.vibrate(35);
@@ -229,6 +278,7 @@
             if (nivel >= 100) {
                 completado = true;
                 clearInterval(decaimiento);
+                actualizarPuntuacionGlobal(60);
                 grupoGotas.classList.add('gota-activa');
                 if (navigator.vibrate) navigator.vibrate([150, 80, 300]);
                 lanzarConfetiNativo();
@@ -236,7 +286,6 @@
                 instruccionJardin.textContent = "💦 ¡OBJETIVO CUMPLIDO! 💦";
                 instruccionJardin.style.color = "#00d26a";
                 zonaToque.style.borderColor = "#00d26a";
-
                 resultadoJardin.innerHTML = "<strong style='font-size:1.15rem;color:#00d26a;'>Enhorabuena, has encontrado tu funcionalidad.</strong>";
                 resultadoJardin.style.display = 'block';
                 document.getElementById('bloqueo-jardin').style.display = 'block';
@@ -247,6 +296,83 @@
         zonaToque.addEventListener('click', impulsar);
     }
 
+    function iniciarDetectorMentiras() {
+        if (navigator.vibrate) navigator.vibrate([150, 50, 150]);
+        pantallaVotacion.style.display = 'none';
+        actualizarPuntuacionGlobal(40);
+
+        const pantallaPoligrafo = document.createElement('div');
+        pantallaPoligrafo.innerHTML = `<span class="etiqueta">🚨 Alerta de polígrafo</span><h1 style="font-size: 1.25rem; color: #ff4d6d; margin-bottom: 8px;">"Mentira detectada, probaremos tu sinceridad"</h1><p style="font-size: 1.05rem; font-weight: bold; margin: 10px 0 15px 0;">¿Qué palabra te define mejor?</p><div id="lista-cualidades" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;"></div>`;
+        tarjeta.appendChild(pantallaPoligrafo);
+
+        const cualidades = ["Irresistible", "Inteligente", "Simpático/a", "Carismático/a", "Sincero/a", "Atractivo/a", "Humilde", "Sexy", "Elegante", "Un partidazo"];
+        const gridCualidades = document.getElementById('lista-cualidades');
+        let yaElegido = false;
+
+        cualidades.forEach(palabra => {
+            const btn = document.createElement('button');
+            btn.textContent = palabra;
+            btn.style.cssText = "padding: 12px 6px; font-size: 0.92rem; border-radius: 8px;";
+            btn.onclick = () => {
+                if (yaElegido) return;
+                yaElegido = true;
+                if (navigator.vibrate) navigator.vibrate(250);
+                btn.textContent = "👹 ORCO";
+                btn.style.backgroundColor = "#d90429";
+                btn.style.borderColor = "#ffd700";
+                btn.style.transform = "scale(1.08)";
+
+                setTimeout(() => {
+                    pantallaPoligrafo.remove();
+                    irAPantallaFinal("👹 ORCO (40%)", "<strong style='font-size:1.1rem;'>Por lo menos tu autopercepción es correcta.</strong>");
+                }, 900);
+            };
+            gridCualidades.appendChild(btn);
+        });
+    }
+    function iniciarRedFlags() {
+        pantallaVotacion.style.display = 'none';
+        actualizarPuntuacionGlobal(50);
+
+        const pantallaRF = document.createElement('div');
+        pantallaRF.innerHTML = `<span class="etiqueta">🚩 Negociación de Red Flags</span><h1 style="font-size: 1.2rem; margin-bottom: 6px;">Para darle un 5 raspado, señala qué tara suya le perdonas:</h1><p style="font-size: 0.85rem; color: #aaa; margin: 0 0 14px 0;">(Elige la que te parezca más inofensiva)</p><div id="lista-redflags" style="display: flex; flex-direction: column; gap: 9px;"></div>`;
+        tarjeta.appendChild(pantallaRF);
+
+        const taras = [
+            { suave: "😴 Ronca como un tractor", real: "🚨 Tiene una orden de alejamiento en 3 provincias" },
+            { suave: "📱 Tarda 4 horas en contestar", real: "🚨 Está fugado de la justicia por estafa piramidal" },
+            { suave: "🎬 Llora con películas de perros", real: "🚨 Es terraplanista y colecciona uñas de los pies" },
+            { suave: "🧦 Duerme con calcetines puestos", real: "🚨 Sigue durmiendo con su madre los domingos" },
+            { suave: "🍕 Pide pizza con piña", real: "🚨 Se cree líder de una secta cripto" },
+            { suave: "👕 Lleva una camiseta de Macho Alpha", real: "🚨 Tiene 4 hijos no reconocidos en Albacete" }
+        ];
+
+        const listaRF = document.getElementById('lista-redflags');
+        let bloqueado = false;
+
+        taras.forEach(item => {
+            const btn = document.createElement('button');
+            btn.textContent = item.suave;
+            btn.style.cssText = "padding: 13px 12px; font-size: 0.95rem; text-align: left; border-radius: 10px; transition: transform 0.5s ease, background-color 0.3s;";
+            btn.onclick = () => {
+                if (bloqueado) return;
+                bloqueado = true;
+                if (navigator.vibrate) navigator.vibrate([120, 60, 200]);
+                btn.style.transform = "rotateX(360deg) scale(1.03)";
+                btn.style.backgroundColor = "#d90429";
+                btn.style.borderColor = "#ffd700";
+                btn.textContent = item.real;
+                actualizarPuntuacionGlobal(45);
+
+                setTimeout(() => {
+                    pantallaRF.remove();
+                    irAPantallaFinal("4.5 / 10", `<strong>Te pasa por fiarte de las apariencias:</strong> Has aceptado oficialmente que <em>"${item.real.replace('🚨 ', '')}"</em>. Incompatibles por ingenuo/a.`);
+                }, 1500);
+            };
+            listaRF.appendChild(btn);
+        });
+    }
+
     let zonaUnicaSeleccionada = null;
     const resumenZonas = document.getElementById('resumen-zonas');
 
@@ -254,20 +380,20 @@
         zona.addEventListener('click', () => {
             const nombreParte = zona.getAttribute('data-parte');
             document.querySelectorAll('.zona-cuerpo').forEach(z => z.classList.remove('seleccionada'));
-
             if (zonaUnicaSeleccionada === nombreParte) {
                 zonaUnicaSeleccionada = null;
                 resumenZonas.textContent = "Toca una zona para marcarla";
             } else {
                 zonaUnicaSeleccionada = nombreParte;
                 document.querySelectorAll('.zona-cuerpo[data-parte="' + nombreParte + '"]').forEach(z => z.classList.add('seleccionada'));
-                resumenZonas.textContent = "Marcado: " + nombreParte;
+                resumenZonas.textContent = "Marcado: " + nombreParte + " (+5% compatibilidad)";
             }
         });
     });
 
     document.getElementById('btn-confirmar-cuerpo').onclick = () => {
         if (!zonaUnicaSeleccionada) { alert("Toca una parte del cuerpo antes de aceptar."); return; }
+        actualizarPuntuacionGlobal(puntosGlobales + 5);
         let fraseAnatomia = "";
         if (zonaUnicaSeleccionada === "El paquete") {
             fraseAnatomia = "<strong>Directo al grano:</strong> Has elegido <em>El paquete</em>. Se acabó la auditoría: enséñale el móvil ya mismo.";
@@ -277,7 +403,7 @@
             fraseAnatomia = "<strong>Selección registrada (" + zonaUnicaSeleccionada + "):</strong> Criterio impecable. Ahora díselo a la cara antes de que se le suba demasiado.";
         }
         pantallaCuerpo.style.display = 'none';
-        document.getElementById('nota-final-cuerpo').textContent = notaActualTexto;
+        document.getElementById('nota-final-cuerpo').textContent = notaActualTexto + " (" + puntosGlobales + "%)";
         document.getElementById('texto-final-anatomia').innerHTML = fraseAnatomia;
         pantallaDiagnosticoFinal.style.display = 'block';
         lanzarConfetiNativo();
@@ -285,6 +411,7 @@
 
     function activarSecuestroDeEgo() {
         if (navigator.vibrate) navigator.vibrate([300, 100, 300, 100, 500]);
+        actualizarPuntuacionGlobal(10);
         const overlay = document.createElement('div');
         overlay.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;background:#800016;color:#fff;z-index:99999;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px;box-sizing:border-box;text-align:center;";
         overlay.innerHTML = `<div style="font-size:4rem;margin-bottom:10px;">🚨</div><h2 style="margin:0 0 12px 0;font-size:1.5rem;text-transform:uppercase;">Protocolo de venganza activado</h2><p style="font-size:1.05rem;line-height:1.4;max-width:340px;margin-bottom:20px;">Has rechazado corregir tu error. Iniciando <strong>Bizum automático de 50€</strong> a este Macho Alpha por daños morales en...</p><div id="cuenta-atras-bizum" style="font-size:3.5rem;font-weight:900;color:#ffd700;margin-bottom:25px;">5</div><button id="btn-arrepentirse" style="background:#00d26a;color:#000;border:none;padding:16px 22px;border-radius:10px;font-size:1rem;font-weight:900;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.5);">🛑 ¡Cancelar Bizum y darle un 10!</button>`;
@@ -307,23 +434,11 @@
         document.getElementById('btn-arrepentirse').onclick = () => {
             clearInterval(intervalo);
             overlay.remove();
+            actualizarPuntuacionGlobal(90);
             irAPantallaFinal("10 / 10", "<strong>Sabia decisión bajo presión:</strong> Has salvado tus 50€ y el ego del Macho Alpha está a salvo.", true, true);
         };
     }
     const palabrasBoton1 = ["Cariñoso", "Atento", "Inteligente", "Salvaje", "Atrevido", "Peligroso", "Forrado", "Máquina sexual", "20 CM", "Dios Griego"];
-
-    const contenedorProgreso = document.createElement('div');
-    contenedorProgreso.style.cssText = "display:none;margin-bottom:16px;";
-    const textoProgreso = document.createElement('div');
-    textoProgreso.style.cssText = "font-size:0.78rem;color:#aaa;margin-bottom:6px;font-weight:bold;text-transform:uppercase;letter-spacing:0.5px;";
-    const fondoBarra = document.createElement('div');
-    fondoBarra.style.cssText = "width:100%;height:10px;background:#2a2a2a;border-radius:999px;overflow:hidden;border:1px solid #444;";
-    const rellenoBarra = document.createElement('div');
-    rellenoBarra.style.cssText = "width:0%;height:100%;background:linear-gradient(90deg,#d90429,#ff4d6d);transition:width 0.25s ease;";
-    fondoBarra.appendChild(rellenoBarra);
-    contenedorProgreso.appendChild(textoProgreso);
-    contenedorProgreso.appendChild(fondoBarra);
-    pantallaVotacion.insertBefore(contenedorProgreso, contenedor);
 
     function mostrarPalabraGigante(texto) {
         const cartel = document.createElement('div');
@@ -347,12 +462,7 @@
                 e.preventDefault();
                 const toqueActual = contadorBoton1;
                 if (palabrasBoton1[toqueActual - 1]) mostrarPalabraGigante(palabrasBoton1[toqueActual - 1]);
-
-                contenedorProgreso.style.display = 'block';
-                const porcentaje = Math.min(toqueActual * 10, 100);
-                rellenoBarra.style.width = porcentaje + '%';
-                textoProgreso.textContent = "Nivel de Alpha desbloqueado: " + porcentaje + "% (" + toqueActual + "/10)";
-                if (toqueActual === 10) rellenoBarra.style.background = 'linear-gradient(90deg, #ffd700, #00d26a)';
+                actualizarPuntuacionGlobal(toqueActual * 10);
 
                 if (contadorBoton1 === 1) {
                     todosLosBotones.forEach((btn, idx) => {
@@ -379,43 +489,45 @@
         } else if (i === 3) {
             boton.onclick = () => {
                 if (confirm("⚠️ Alerta de Seguridad: El teléfono ha sido vulnerado, debe volver a votar para que sus datos vuelvan a estar seguros.")) {
+                    actualizarPuntuacionGlobal(puntosGlobales + 15);
                     boton.disabled = true; boton.style.opacity = '0.25'; boton.style.cursor = 'not-allowed'; boton.textContent = "🔒";
                 } else {
                     activarSecuestroDeEgo();
                 }
             };
         } else if (i === 4) {
-            boton.onclick = () => {
-                document.body.classList.add('luto'); boton.style.transform = "rotate(180deg)";
-                setTimeout(() => { document.body.classList.remove('luto'); irAPantallaFinal("4 / 10", "<strong>Día de luto:</strong> Acabas de apagarle las ganas de vivir. Lo único que le salva hoy es el pedazo de camiseta que lleva."); }, 900);
-            };
+            boton.onclick = () => iniciarDetectorMentiras();
         } else if (i === 5) {
-            boton.onclick = () => {
-                clicksBoton5++;
-                if (clicksBoton5 === 1) { boton.textContent = "💤"; alert("Este botón es muy vago para un aprobado raspado. Púlsalo 2 veces más para despertarlo."); }
-                else if (clicksBoton5 === 2) { boton.textContent = "🥱"; }
-                else { irAPantallaFinal("5 / 10", "<strong>Por los pelos:</strong> Tienes la misma exigencia que su madre. No sabe abrir un bote de pepinillos sin ponerse rojo, pero aprueba."); }
-            };
+            boton.onclick = () => iniciarRedFlags();
         } else if (i === 6) {
-            boton.onclick = () => irAPantallaFinal("6 / 10", "<strong>Aprobado por pena:</strong> Se nota que llevas un par de copas encima y te ha dado ternura.<div class='sello-pena'>🏅 Certificado: Aprobado por pura lástima</div>");
+            boton.onclick = () => {
+                actualizarPuntuacionGlobal(50);
+                irAPantallaFinal("6 / 10", "<strong>Aprobado por pena:</strong> Se nota que llevas un par de copas encima y te ha dado ternura.<div class='sello-pena'>🏅 Certificado: Aprobado por pura lástima</div>");
+            };
         } else if (i === 7) {
             boton.onclick = () => {
+                actualizarPuntuacionGlobal(70);
                 tarjeta.classList.add('temblando');
                 if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
                 setTimeout(() => irAPantallaFinal("7 / 10", "<strong>Terremoto de ego:</strong> Cuidado, si le das más cuerda te va a empezar a hablar de criptomonedas o de cómo sobreviviría en la selva."), 600);
             };
         } else if (i === 8) {
             boton.onclick = () => {
+                actualizarPuntuacionGlobal(80);
                 boton.style.gridColumn = "span 5"; boton.textContent = "8 — ¡BUEN CRITERIO!"; boton.style.backgroundColor = "#d90429";
                 setTimeout(() => irAPantallaFinal("8 / 10", "<strong>Sobresaliente:</strong> Acabas de inflarle el pecho para los próximos tres años. Prepárate para que meta tripa cada vez que pases cerca.", false, true), 700);
             };
         } else if (i === 9) {
             boton.onclick = () => {
+                actualizarPuntuacionGlobal(90);
                 document.body.classList.add('flash');
                 setTimeout(() => { document.body.classList.remove('flash'); irAPantallaFinal("9 / 10", "<strong>Casi Dios:</strong> Claramente necesitas graduarte la vista o te está apuntando con algo. Le falta un hervor, pero tiene buen corazón.", false, true); }, 350);
             };
         } else if (i === 10) {
-            boton.onclick = () => irAPantallaFinal("10 / 10", "<strong>Macho Lomo Plateado:</strong> ¡Enhorabuena! Ahora mismo está intentando contener las lágrimas de emoción. Invítale a una copa antes de que se desmaye.", true, true);
+            boton.onclick = () => {
+                actualizarPuntuacionGlobal(100);
+                irAPantallaFinal("10 / 10", "<strong>Macho Lomo Plateado:</strong> ¡Enhorabuena! Ahora mismo está intentando contener las lágrimas de emoción. Invítale a una copa antes de que se desmaye.", true, true);
+            };
         }
 
         contenedor.appendChild(boton);
